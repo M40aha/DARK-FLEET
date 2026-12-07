@@ -1,0 +1,72 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,shadows.blur}
+\definecolor{rowbg}{HTML}{F2F2F2}\definecolor{lab}{HTML}{E6E6E6}
+\begin{document}
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\begin{tikzpicture}[
+  row/.style={draw=black!80, dashed, line width=0.7pt, fill=rowbg, minimum width=14.2cm, minimum height=#1, anchor=north west},
+  bx/.style={draw=black!85, line width=0.7pt, fill=white, align=center, inner sep=4pt, minimum height=11mm, text width=#1, font=\small},
+  side/.style={fill=lab, minimum width=2.9cm, minimum height=13mm, align=left, font=\normalsize\bfseries, text width=2.6cm, anchor=west},
+  arr/.style={-{Stealth[length=6pt,width=5pt]}, line width=0.9pt}]
+\def\X{0}      % left edge of rows
+\def\W{14.2}   % row width
+\def\C{7.1}    % row centre x
+\def\G{0.55}   % gap between rows
+
+% ---------------- rows ----------------
+\node[row=15mm] (r1) at (\X,0) {};
+\node[row=17mm, below=\G cm of r1.south west, anchor=north west] (r2) {};
+\node[row=17mm, below=\G cm of r2.south west, anchor=north west] (r3) {};
+\node[row=17mm, below=\G cm of r3.south west, anchor=north west] (r4) {};
+\node[row=17mm, below=\G cm of r4.south west, anchor=north west] (r5) {};
+\foreach \i in {1,...,4}{ \pgfmathtruncatemacro{\j}{\i+1} \draw[arr] (r\i.south) -- (r\j.north); }
+
+% side labels
+\foreach \i/\t in {1/Preprocessing,2/{Feature\\Engineering},3/{Reappearance\\Prediction},4/{Uncertainty\\Quantification},5/Evaluation}{
+  \node[side] at ($(r\i.east)+(0.25,0)$) {\t};
+}
+
+% ---- row 1
+\node[bx=9.5cm] at (r1.center) {\textbf{\large Data Preprocessing}\\[1pt]
+  Deduplication \;$\cdot$\; EEZ filtering \;$\cdot$\; development / test split};
+
+% ---- row 2
+\foreach \k/\t/\s in {0/Spatial/{position, geography},1/Vessel/{type, flag},2/Temporal/{cyclic time},3/Historical/{previous gaps}}{
+  \node[bx=2.85cm, minimum height=13mm] at ($(r2.west)+(0.25+1.6+\k*3.425,0)$) {\textbf{\t}\\ \s};
+}
+
+% ---- row 3
+\node[bx=6.1cm, minimum height=13mm] (pw) at ($(r3.west)+(3.55,0)$) {\textbf{\large WHERE}\\ XGBoost $\rightarrow$ reappearance position};
+\node[bx=6.1cm, minimum height=13mm] (pt) at ($(r3.east)+(-3.55,0)$) {\textbf{\large WHEN}\\ XGBoost $\rightarrow$ gap duration};
+
+% ---- row 4
+\node[bx=4.0cm, minimum height=13mm] (rg) at ($(r4.west)+(2.35,0)$) {\textbf{Prediction Regions}\\ (WHERE)};
+\node[bx=4.0cm, minimum height=13mm] (cp) at (r4.center) {\textbf{Conformal Prediction}\\ 80\% and 90\%};
+\node[bx=4.0cm, minimum height=13mm] (iv) at ($(r4.east)+(-2.35,0)$) {\textbf{Prediction Intervals}\\ (WHEN)};
+\draw[arr] (cp.west) -- (rg.east);
+\draw[arr] (cp.east) -- (iv.west);
+
+% ---- row 5
+\foreach \k/\t/\s in {0/Accuracy/{km, hours},1/Coverage/{80\%, 90\%},2/{Cross-Validation}/{5 $\times$ 3 folds},3/{Temporal Test}/{sealed 2025},4/{Statistics}/{bootstrap, Holm}}{
+  \node[bx=2.3cm, minimum height=12mm] at ($(r5.west)+(0.25+1.3+\k*2.775,0)$) {\textbf{\t}\\ \s};
+}
+
+% ---------------- input box ----------------
+\node[draw=black!85, line width=0.7pt, rounded corners=3pt, fill=white, minimum width=3.3cm, minimum height=6.0cm, anchor=east, blur shadow={shadow blur steps=5, shadow opacity=25}]
+  (inp) at ($(r3.west)+(-1.1,0.4)$) {};
+\node[fill=lab, minimum width=3.3cm, minimum height=9mm, anchor=north, font=\large\bfseries] at (inp.north) {Input Data};
+% table icon with points
+\begin{scope}[shift={($(inp.center)+(0,0.55)$)}]
+  \draw[line width=0.7pt, fill=black!3] (-1.15,-0.95) rectangle (1.15,0.95);
+  \fill[black!70] (-1.15,0.62) rectangle (1.15,0.95);
+  \foreach \y in {0.3,-0.02,-0.34,-0.66}{ \draw[black!35, line width=0.5pt] (-1.15,\y) -- (1.15,\y); }
+  \foreach \x in {-0.45,0.25}{ \draw[black!35, line width=0.5pt] (\x,-0.95) -- (\x,0.62); }
+  \foreach \y in {0.46,0.14,-0.18,-0.5,-0.82}{ \fill[black!60] (-0.8,\y) circle (0.055); }
+\end{scope}
+\node[align=center, font=\small, anchor=north] at ($(inp.center)+(0,-0.6)$) {GFW AIS gap events\\Saudi Red Sea EEZ\\2017--2025};
+\draw[arr] (inp.east) -- ++(0.5,0) |- (r1.west);
+\end{tikzpicture}
+\end{document}

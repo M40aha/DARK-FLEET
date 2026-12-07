@@ -1,0 +1,32 @@
+# Data and labels are never committed
+data/
+splits/
+predictions/
+checkpoints/
+*sealed*/
+*.parquet
+*.csv
+*.gpkg
+*.geojson
+*.jsonl
+*.feather
+
+# Secrets
+.env
+*.env
+*token*
+*credential*
+
+# Python and notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.synctex.gz
+
+# Archives
+*.zip

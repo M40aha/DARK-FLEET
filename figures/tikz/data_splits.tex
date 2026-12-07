@@ -1,0 +1,56 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,decorations.pathreplacing}
+\definecolor{cTr}{HTML}{DCE6F2}\definecolor{cTrB}{HTML}{3B5B85}
+\definecolor{cVal}{HTML}{F6DCC7}\definecolor{cValB}{HTML}{A8641B}
+\definecolor{cCal}{HTML}{E4F0E2}\definecolor{cCalB}{HTML}{3E7B4A}
+\definecolor{cTest}{HTML}{EDE5F4}\definecolor{cTestB}{HTML}{65488A}
+\begin{document}
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\begin{tikzpicture}[font=\sffamily\small,
+  seg/.style={draw, line width=0.7pt, minimum height=8mm, inner sep=0pt},
+  arr/.style={-{Stealth[length=6pt]}, line width=1pt, draw=black!65},
+  lbl/.style={font=\sffamily\bfseries\small, anchor=west}]
+
+% ---------------- Panel A: outer CV ----------------
+\node[lbl] at (0,4.55) {(a) Development data, 2017--2024: vessel-grouped cross-validation};
+\node[font=\sffamily\footnotesize, anchor=west, text=black!70] at (0,4.1) {251 gaps, 233 vessels \;$\cdot$\; 5 folds grouped by vessel \;$\times$\; 3 seeds (0, 1, 2) = 15 evaluation units};
+\foreach \i in {1,...,5}{
+  \pgfmathsetmacro{\x}{(\i-1)*2.2}
+  \ifnum\i=5
+    \node[seg, fill=cVal, draw=cValB, minimum width=2.2cm, anchor=west] (f\i) at (\x,3.2) {Fold \i};
+  \else
+    \node[seg, fill=cTr, draw=cTrB, minimum width=2.2cm, anchor=west] (f\i) at (\x,3.2) {Fold \i};
+  \fi
+}
+\draw[decorate, decoration={brace, amplitude=5pt, mirror}, line width=0.7pt]
+  ($(f1.south west)+(0,-0.08)$) -- ($(f4.south east)+(0,-0.08)$) node[midway, below=6pt, font=\sffamily\footnotesize] {Outer training partition (4 folds)};
+\draw[decorate, decoration={brace, amplitude=5pt, mirror}, line width=0.7pt]
+  ($(f5.south west)+(0,-0.08)$) -- ($(f5.south east)+(0,-0.08)$) node[midway, below=6pt, font=\sffamily\footnotesize, align=center] {Outer validation\\(predicted, never used\\for fitting)};
+\node[font=\sffamily\footnotesize, anchor=west, text=black!65, align=left] at (11.3,3.2) {Each fold serves once\\as validation; repeated\\for each seed};
+
+% ---------------- Panel B: inside training ----------------
+\node[lbl] at (0,1.15) {(b) Inside each outer training partition};
+\node[seg, fill=cTr, draw=cTrB, minimum width=6.6cm, anchor=west, align=center] (pt) at (0,0.25) {Proper-training set (75\% of vessels)};
+\node[seg, fill=cCal, draw=cCalB, minimum width=2.2cm, anchor=west, align=center] (cal) at (6.6,0.25) {Calibration (25\%)};
+\node[font=\sffamily\footnotesize, anchor=north west, text width=6.4cm, align=left] at (0,-0.35) {%
+  $\bullet$ Fit WHERE and WHEN models\\
+  $\bullet$ Inner 3-fold vessel-grouped tuning\\
+  $\bullet$ Fit WHERE error-scale model $\hat\sigma$};
+\node[font=\sffamily\footnotesize, anchor=north west, text width=4.2cm, align=left] at (6.6,-0.35) {%
+  $\bullet$ Nonconformity scores\\
+  $\bullet$ Conformal quantile\\ \ \ $k=\lceil (n+1)(1-\alpha)\rceil$, $n\approx 50$};
+\node[font=\sffamily\footnotesize, text=black!65, anchor=west, align=left] at (9.2,0.25) {Split with \texttt{GroupShuffleSplit};\\no vessel in both sets};
+
+% ---------------- Panel C: sealed test ----------------
+\node[lbl] at (0,-2.05) {(c) Sealed temporal test, 2025};
+\node[seg, fill=cTr, draw=cTrB, minimum width=9.8cm, anchor=west, align=center] (dev) at (0,-2.95) {All development data, 2017--2024 (75\,/\,25 calibration split; seeds 0--2)};
+\node[seg, fill=cTest, draw=cTestB, minimum width=3.1cm, anchor=west, align=center, right=6mm of dev] (test) {2025 test: 91 gaps};
+\draw[arr] (dev) -- (test);
+\node[font=\sffamily\footnotesize, anchor=north west, text width=12.5cm, align=left] at (0,-3.55) {%
+  88 vessels, none seen in development \;$\cdot$\; labels sealed until final evaluation \;$\cdot$\;\\
+  predictions saved before labels were opened \;$\cdot$\; evaluated once after models and analyses were frozen};
+\end{tikzpicture}
+\end{document}
