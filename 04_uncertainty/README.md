@@ -11,7 +11,7 @@ Split conformal prediction for reappearance regions (WHERE) and duration interva
 
 | File | Description |
 |---|---|
-| `uq.py` | Conformal calibration, adaptive scale model, CQR, interval nesting, sea-area computation, coverage diagnostics, paired comparisons and synthetic validation tests (v1.1.2) |
+| `../code/uq.py` | Conformal calibration, adaptive scale model, CQR, interval nesting, sea-area computation, coverage diagnostics, paired comparisons and synthetic validation tests (v1.1.2) |
 | `uncertainty_quantification.ipynb` | Official cross-validation run: 5 folds × 3 seeds, summaries, diagnostics and the frozen test configuration |
 
 ## Method summary

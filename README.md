@@ -124,23 +124,26 @@ Region size is measured as **sea area**: the geodesic disk minus land, computed 
 
 ```
 DarkFleet/
+├── code/               Python modules imported by the notebooks, with unit tests
 ├── 01_data/            data_preparation.ipynb, data_freeze_verification.ipynb
 ├── 02_where/           where_models.ipynb
 ├── 03_when/            when_models.ipynb
-├── 04_uncertainty/     uq.py, uncertainty_quantification.ipynb
+├── 04_uncertainty/     uncertainty_quantification.ipynb
 ├── 05_evaluation/      development_evaluation.ipynb, sealed_temporal_test.ipynb
 ├── 06_audit/           leakage_audit.ipynb
 ├── figures/            result_figures.ipynb, tikz/ diagrams
-└── docs/assets/        images used in this README
+├── docs/assets/        images used in this README
+└── requirements.txt
 ```
 Notebook outputs are cleared; results are reported in this README and the accompanying manuscript.
 
 ## Reproducibility
 
-- The notebooks run in Google Colab, with the project directory mounted from Google Drive. Expected subdirectories: `data/`, `splits/`, `code/`, `predictions/`, `results/`.
+- The notebooks run in Google Colab, with the project directory mounted from Google Drive. They import the modules in `code/` and expect the subdirectories `data/`, `splits/`, `predictions/` and `results/`.
 - Every official run records SHA-256 fingerprints of the frozen data, splits, code and land mask, together with library versions.
 - Cached cross-validation units are reused only when all fingerprints match.
-- `04_uncertainty/uq.py` corresponds to version 1.1.2 (SHA-256 `8c409428f6753b5c…`).
+- Library versions are pinned in `requirements.txt` (Python 3.13); unit tests are in `code/test_*.py`.
+- `code/uq.py` corresponds to version 1.1.2 (SHA-256 `8c409428f6753b5c…`).
 - `figures/result_figures.ipynb` regenerates the result figures from the reported values, with no data access required.
 
 ## Data availability and attribution
