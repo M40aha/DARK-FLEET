@@ -124,17 +124,16 @@ Region size is measured as **sea area**: the geodesic disk minus land, computed 
 
 ```
 DarkFleet/
-├── 01_data/            Data acquisition, preprocessing, feature engineering, splits
-├── 02_where/           Reappearance position models
-├── 03_when/            Gap duration models
-├── 04_uncertainty/     Conformal prediction regions and intervals
-│   ├── uq.py
-│   └── uncertainty_quantification.ipynb
-├── 05_evaluation/      Preregistered protocol and sealed temporal test
-├── 06_audit/           Leakage and reproducibility audit
-├── figures/            Result figures (notebook) and TikZ diagrams
-└── docs/assets/        Images used in this README
+├── 01_data/            data_preparation.ipynb, data_freeze_verification.ipynb
+├── 02_where/           where_models.ipynb
+├── 03_when/            when_models.ipynb
+├── 04_uncertainty/     uq.py, uncertainty_quantification.ipynb
+├── 05_evaluation/      development_evaluation.ipynb, sealed_temporal_test.ipynb
+├── 06_audit/           leakage_audit.ipynb
+├── figures/            result_figures.ipynb, tikz/ diagrams
+└── docs/assets/        images used in this README
 ```
+Notebook outputs are cleared; results are reported in this README and the accompanying manuscript.
 
 ## Reproducibility
 
