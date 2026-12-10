@@ -4,7 +4,7 @@
 
 When a vessel disables its Automatic Identification System (AIS) transponder, it disappears from public maritime monitoring until it transmits again. DarkFleet studies the problem that follows: given only what is known at the moment a vessel goes dark, predict **where** it will reappear and **when**, and state how reliable those predictions are.
 
-The study covers suspected intentional AIS disabling events in the Red Sea portion of the Saudi Exclusive Economic Zone (EEZ) from 2017 to 2025. It combines gradient-boosted models with split conformal prediction and evaluates them under a preregistered protocol, with vessel-grouped cross-validation and a sealed temporal test.
+the study covers suspected intentional AIS disabling events in the Red Sea portion of the Saudi Exclusive Economic Zone (EEZ) from 2017 to 2025. It combines gradient-boosted models with split conformal prediction and evaluates them under a preregistered protocol, with vessel-grouped cross-validation and a sealed temporal test.
 
 <p align="center">
   <img src="docs/assets/workflow.png" width="900" alt="DarkFleet workflow">
